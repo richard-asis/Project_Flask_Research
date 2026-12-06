@@ -212,6 +212,222 @@
 
 </section>
 
+<!-- STATISTICAL ANALYSIS SECTION -->
+
+<section class="statistical-section">
+
+    <span class="eyebrow">05 / STATISTICAL ANALYSIS</span>
+
+    <h2>Statistical Analysis</h2>
+
+    <p class="stat-description">
+        Statistical evaluation of 10 recorded LiDAR observations
+        to examine measurement distance, return intensity,
+        data distribution, potential outliers, correlation,
+        and sensor group differences.
+    </p>
+
+
+    <!-- 01 DESCRIPTIVE STATISTICS -->
+
+    <div class="stat-card">
+
+        <h3>01 / Descriptive Statistics</h3>
+
+        <p>Summary of the two numerical variables.</p>
+
+        <div class="table-responsive">
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Distance (m)</th>
+                        <th>Return Intensity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Count</td><td>10</td><td>10</td></tr>
+                    <tr><td>Mean</td><td>22.1834</td><td>16.5000</td></tr>
+                    <tr><td>Median</td><td>17.5432</td><td>13.0000</td></tr>
+                    <tr><td>Standard Deviation</td><td>16.9104</td><td>9.2766</td></tr>
+                    <tr><td>Variance</td><td>285.9623</td><td>86.0556</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- 02 DISTRIBUTION ANALYSIS -->
+
+    <div class="stat-card">
+
+        <h3>02 / Distribution Analysis</h3>
+
+        <p>Examines the spread and asymmetry of the recorded measurements.</p>
+
+        <div class="table-responsive">
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Distance (m)</th>
+                        <th>Return Intensity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Minimum</td><td>3.2669</td><td>5</td></tr>
+                    <tr><td>Maximum</td><td>42.4781</td><td>34</td></tr>
+                    <tr><td>Range</td><td>39.2112</td><td>29</td></tr>
+                    <tr><td>Skewness</td><td>0.2151</td><td>0.6462</td></tr>
+                    <tr><td>First Quartile (Q1)</td><td>7.6792</td><td>12</td></tr>
+                    <tr><td>Third Quartile (Q3)</td><td>40.2226</td><td>23</td></tr>
+                    <tr><td>Interquartile Range</td><td>32.5434</td><td>11</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- 03 OUTLIER ASSESSMENT -->
+
+    <div class="stat-card">
+
+        <h3>03 / Outlier Assessment</h3>
+
+        <p>
+            Uses the Interquartile Range (IQR) method
+            to identify potentially unusual observations.
+        </p>
+
+        <div class="table-responsive">
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Distance (m)</th>
+                        <th>Return Intensity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Q1</td><td>7.6792</td><td>12</td></tr>
+                    <tr><td>Q3</td><td>40.2226</td><td>23</td></tr>
+                    <tr><td>IQR</td><td>32.5434</td><td>11</td></tr>
+                    <tr><td>Lower Fence</td><td>-41.1359</td><td>-4.5</td></tr>
+                    <tr><td>Upper Fence</td><td>89.0377</td><td>39.5</td></tr>
+                    <tr><td>Flagged Outliers</td><td>0</td><td>0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- 04 CORRELATION ANALYSIS -->
+
+    <div class="stat-card">
+
+        <h3>04 / Correlation Analysis</h3>
+
+        <p>
+            Examines the linear relationship between
+            measurement distance and return intensity.
+        </p>
+
+        <div class="table-responsive">
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Variable X</td>
+                        <td>Measurement Distance</td>
+                    </tr>
+
+                    <tr>
+                        <td>Variable Y</td>
+                        <td>Return Intensity</td>
+                    </tr>
+
+                    <tr>
+                        <td>Pearson Correlation (r)</td>
+                        <td>0.1461</td>
+                    </tr>
+
+                    <tr>
+                        <td>P-value</td>
+                        <td>0.6872</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Size</td>
+                        <td>10</td>
+                    </tr>
+
+                    <tr>
+                        <td>Relationship</td>
+                        <td>Weak Positive</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- 05 GROUP COMPARISON -->
+
+    <div class="stat-card">
+
+        <h3>05 / Group Comparison</h3>
+
+        <p>
+            Compares return intensity between upward-facing
+            and downward-facing LiDAR sensor groups.
+        </p>
+
+        <div class="table-responsive">
+            <table class="stat-table">
+                <thead>
+                    <tr>
+                        <th>Measure</th>
+                        <th>Up Sensors</th>
+                        <th>Down Sensors</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Count</td><td>5</td><td>5</td></tr>
+                    <tr><td>Mean</td><td>17.80</td><td>15.20</td></tr>
+                    <tr><td>Median</td><td>14.00</td><td>12.00</td></tr>
+                    <tr><td>Standard Deviation</td><td>11.3225</td><td>7.8230</td></tr>
+                    <tr><td>Variance</td><td>128.20</td><td>61.20</td></tr>
+                    <tr><td>Minimum</td><td>5</td><td>6</td></tr>
+                    <tr><td>Maximum</td><td>34</td><td>26</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <p class="stat-note">
+        Note: Results are based on a limited sample of 10
+        observations. Environmental scene labels are
+        illustrative comparisons and do not represent
+        controlled weather experiments.
+    </p>
+
+</section>
+
     <span class="eyebrow">06 / RESEARCH INSIGHT</span>
 
     <h2>Understanding LiDAR Return Intensity</h2>

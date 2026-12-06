@@ -1357,3 +1357,89 @@ footer p {
         flex-direction: column;
     }
 }
+
+/* STATISTICAL ANALYSIS */
+
+.statistical-section {
+    margin-top: 50px;
+    margin-bottom: 60px;
+}
+
+.statistical-section h2 {
+    color: #f1f5f9;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.stat-description {
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #111c2e;
+    border: 1px solid #26364b;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.stat-card h3 {
+    color: #f1f5f9;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.stat-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #cbd5e1;
+}
+
+.stat-table th {
+    background: #192a40;
+    color: #35d5e5;
+    padding: 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.stat-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #26364b;
+}
+
+.stat-table tbody tr:hover {
+    background: #192a40;
+}
+
+.stat-note {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-table th,
+    .stat-table td {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
