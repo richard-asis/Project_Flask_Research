@@ -50,10 +50,10 @@
     <div class="dashboard-panel overview-panel">
         <span class="eyebrow">01 / OVERVIEW</span>
 
-        <h2>Understanding LiDAR Confidence Decay</h2>
+        <h2>Understanding LiDAR Return Intensity</h2>
 
         <p>
-            This research explores how LiDAR return intensity varies with object distance, sensor differences, and environmental conditions in autonomous driving systems.
+            This research examines how LiDAR return intensity varies with measurement distance, sensor IDs, and environmental scene conditions using a 10-record Argoverse 2 sample.
         </p>
 
         <a href="{{ url_for('analysis') }}" class="text-link">
@@ -69,24 +69,24 @@
         <div class="variable-item">
             <span class="variable-icon">01</span>
             <div>
-                <h3>Independent Variable</h3>
-                <p>Measurement distance, sensor ID, environmental conditions</p>
+                <h3>Measurement Distance</h3>
+                <p>Recorded distance between the LiDAR sensor and the detected point.</p>
             </div>
         </div>
 
         <div class="variable-item">
             <span class="variable-icon">02</span>
             <div>
-                <h3>Dependent Variable</h3>
-                <p>LiDAR return intensity</p>
+                <h3>LiDAR Return Intensity</h3>
+                <p>Recorded intensity value of each LiDAR return.</p>
             </div>
         </div>
 
         <div class="variable-item">
             <span class="variable-icon">03</span>
             <div>
-                <h3>Other Factors</h3>
-                <p>Variations in sensor measurements and environmental conditions</p>
+                <h3>Sensor and Scene Information</h3>
+                <p>Sensor IDs and environmental scene condition labels associated with each observation.</p>
             </div>
         </div>
     </div>
@@ -98,7 +98,7 @@
     <div class="panel-heading">
         <div>
             <span class="eyebrow">03 / MEASUREMENT FACTORS</span>
-            <h2>What Influences LiDAR Performance?</h2>
+            <h2>What Influences LiDAR Return Intensity?</h2>
         </div>
     </div>
 
@@ -107,22 +107,21 @@
         <div class="factor-card">
             <h3>Distance</h3>
             <p>
-                The distance between the sensor and the detected object
-                can influence the strength of the returning signal.
+                The distance between the sensor and the detected point can influence the strength of the returning laser signal.
             </p>
         </div>
 
         <div class="factor-card">
-            <h3>Sensor Differences</h3>
+            <h3>Sensor Identification</h3>
             <p>
-                Different LiDAR sensors may record varying return intensity values due to differences in their sensor characteristics.
+                Different sensor IDs are associated with varying return-intensity values in the recorded sample.
             </p>
         </div>
 
         <div class="factor-card">
-            <h3>Environment</h3>
+            <h3>Environmental Scene Conditions</h3>
             <p>
-                Fog, rain, dust, and other environmental conditions can affect how laser signals travel and return to the LiDAR sensor.
+                Weather, lighting, and other scene characteristics are represented by the environmental labels in the dataset.
             </p>
         </div>
 
