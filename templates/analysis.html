@@ -211,21 +211,30 @@ new Chart(document.getElementById('returnIntensityChart'), {
     options: {
         ...commonOptions,
         scales: {
-            x: {
-                type: 'linear',
-                title: {
-                    display: true,
-                    text: 'Distance (m)'
-                }
-            },
-            y: {
-                beginAtZero: true,
-                title: {
-                    display: true,
-                    text: 'Return Intensity'
-                }
-            }
+    x: {
+        type: 'linear',
+        min: 0,
+        max: 50,
+        ticks: {
+            stepSize: 5
+        },
+        title: {
+            display: true,
+            text: 'Distance (m)'
         }
+    },
+    y: {
+        min: 0,
+        max: 40,
+        ticks: {
+            stepSize: 5
+        },
+        title: {
+            display: true,
+            text: 'Return Intensity'
+        }
+    }
+}
     }
 });
 
