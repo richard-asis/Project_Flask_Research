@@ -288,16 +288,32 @@ new Chart(document.getElementById('signalChart'), {
 new Chart(document.getElementById('environmentChart'), {
     type: 'bar',
     data: {
-        labels: ['Clear', 'Light Rain', 'Heavy Rain', 'Fog', 'Dust'],
+        labels: [
+            'Summer',
+            'Light Rain',
+            'Winter',
+            'Fog',
+            'Clear',
+            'Heavy Rain',
+            'Dust',
+            'Cloudy',
+            'Night',
+            'Overcast'
+        ],
         datasets: [{
-            label: 'Illustrative Confidence (%)',
-            data: [98, 85, 65, 58, 72],
+            label: 'LiDAR Return Intensity',
+            data: [24, 5, 34, 12, 14, 26, 20, 12, 6, 12],
             backgroundColor: [
                 '#20c8dc',
                 '#38bdf8',
                 '#818cf8',
                 '#a78bfa',
-                '#fbbf24'
+                '#fbbf24',
+                '#f87171',
+                '#34d399',
+                '#60a5fa',
+                '#c084fc',
+                '#94a3b8'
             ],
             borderRadius: 6
         }]
@@ -305,13 +321,21 @@ new Chart(document.getElementById('environmentChart'), {
     options: {
         ...commonOptions,
         scales: {
-            ...commonOptions.scales,
-            y: {
-                ...commonOptions.scales.y,
-                max: 100,
+            x: {
                 title: {
                     display: true,
-                    text: 'Confidence (%)'
+                    text: 'Scene Condition'
+                }
+            },
+            y: {
+                min: 0,
+                max: 40,
+                ticks: {
+                    stepSize: 5
+                },
+                title: {
+                    display: true,
+                    text: 'Return Intensity'
                 }
             }
         }
