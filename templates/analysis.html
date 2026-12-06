@@ -257,9 +257,10 @@ new Chart(document.getElementById('signalChart'), {
         ...commonOptions,
         scales: {
             x: {
+                offset: true,
                 title: {
                     display: true,
-                    text: 'Frame ID'
+                    text: 'Sensor'
                 }
             },
             y: {
