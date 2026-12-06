@@ -54,7 +54,7 @@
     </div>
 
     <div class="chart-container">
-        <canvas id="confidenceChart"></canvas>
+        <canvas id="returnIntensityChart"></canvas>
     </div>
 
     <div class="chart-interpretation">
@@ -184,46 +184,52 @@ const commonOptions = {
     }
 };
 
-// CHART 1: CONFIDENCE VS DISTANCE
+// CHART 1: RETURN INTENSITY VS DISTANCE
 
-new Chart(document.getElementById('confidenceChart'), {
-    type: 'line',
+new Chart(document.getElementById('returnIntensityChart'), {
+    type: 'scatter',
     data: {
-        labels: ['5 m', '10 m', '15 m', '20 m', '25 m', '30 m'],
         datasets: [{
-            label: 'Illustrative Confidence (%)',
-            data: [98, 94, 88, 79, 68, 55],
+            label: 'LiDAR Return Intensity',
+            data: [
+                { x: 3.266883, y: 24 },
+                { x: 36.146249, y: 5 },
+                { x: 24.488615, y: 34 },
+                { x: 5.567123, y: 12 },
+                { x: 7.904500, y: 14 },
+                { x: 42.478072, y: 26 },
+                { x: 41.581343, y: 20 },
+                { x: 7.604056, y: 12 },
+                { x: 10.597839, y: 6 },
+                { x: 42.199060, y: 12 }
+            ],
             borderColor: '#20c8dc',
-            backgroundColor: 'rgba(32, 200, 220, 0.12)',
-            fill: true,
-            tension: 0.35,
+            backgroundColor: '#20c8dc',
             pointRadius: 5
         }]
     },
     options: {
         ...commonOptions,
         scales: {
-            ...commonOptions.scales,
-            y: {
-                ...commonOptions.scales.y,
-                max: 100,
+            x: {
+                type: 'linear',
                 title: {
                     display: true,
-                    text: 'Confidence (%)'
+                    text: 'Distance (m)'
                 }
             },
-            x: {
-                ...commonOptions.scales.x,
+            y: {
+                beginAtZero: true,
                 title: {
                     display: true,
-                    text: 'Distance'
+                    text: 'Return Intensity'
                 }
             }
         }
     }
 });
 
-// CHART 2: SIGNAL STRENGTH VS DISTANCE
+// CHART 2: RETURN INTENSITY VS SENSOR
 
 new Chart(document.getElementById('signalChart'), {
     type: 'line',
@@ -262,7 +268,7 @@ new Chart(document.getElementById('signalChart'), {
     }
 });
 
-// CHART 3: ENVIRONMENTAL CONDITIONS
+// CHART 3: SCENE CONDITIONS
 
 new Chart(document.getElementById('environmentChart'), {
     type: 'bar',
