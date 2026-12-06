@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+
+{% block title %}Methodology | AUT-01{% endblock %}
+
+{% block content %}
+
+<section class="method-header">
+    <span class="eyebrow">AUT-01 / RESEARCH FRAMEWORK</span>
+
+    <h1>Research Methodology</h1>
+
+    <p>
+        An overview of the proposed approach for investigating how
+        distance and environmental conditions influence LiDAR
+        measurement confidence in autonomous systems.
+    </p>
+
+    <div class="method-badge">
+        PROPOSED RESEARCH FRAMEWORK
+    </div>
+</section>
+
+<!-- RESEARCH DESIGN -->
+
+<section class="method-section">
+
+    <span class="eyebrow">01 / RESEARCH DESIGN</span>
+
+    <h2>Research Approach</h2>
+
+    <p>
+        This research follows a quantitative experimental approach
+        to examine the relationship between LiDAR measurement distance
+        and confidence. Measurements can be collected under selected
+        environmental conditions to identify possible changes in
+        measurement reliability.
+    </p>
+
+    <div class="method-highlight">
+        <h3>Research Objective</h3>
+
+        <p>
+            To investigate how increasing distance and environmental
+            conditions may affect the confidence and reliability of
+            LiDAR measurements.
+        </p>
+    </div>
+
+</section>
+
+<!-- VARIABLES -->
+
+<section class="method-section">
+
+    <span class="eyebrow">02 / RESEARCH VARIABLES</span>
+
+    <h2>Variables of the Study</h2>
+
+    <div class="variable-grid">
+
+        <div class="variable-card">
+            <span class="variable-number">01</span>
+            <h3>Independent Variable</h3>
+            <p>
+                Measurement distance between the LiDAR sensor
+                and the detected object.
+            </p>
+        </div>
+
+        <div class="variable-card">
+            <span class="variable-number">02</span>
+            <h3>Dependent Variable</h3>
+            <p>
+                LiDAR measurement confidence or reliability,
+                based on the selected measurement indicators.
+            </p>
+        </div>
+
+        <div class="variable-card">
+            <span class="variable-number">03</span>
+            <h3>Environmental Factors</h3>
+            <p>
+                Conditions such as fog, rain, dust, and other
+                surroundings that may influence laser signals.
+            </p>
+        </div>
+
+        <div class="variable-card">
+            <span class="variable-number">04</span>
+            <h3>Controlled Factors</h3>
+            <p>
+                Factors such as sensor configuration, target
+                properties, and measurement setup that should
+                remain consistent during comparisons.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DATA COLLECTION -->
+
+<section class="method-section">
+
+    <span class="eyebrow">03 / DATA COLLECTION</span>
+
+    <h2>Proposed Data Collection Process</h2>
+
+    <div class="method-timeline">
+
+        <div class="timeline-item">
+            <span>01</span>
+            <div>
+                <h3>Prepare the LiDAR Sensor</h3>
+                <p>
+                    Select a LiDAR sensor and establish a consistent
+                    measurement setup.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span>02</span>
+            <div>
+                <h3>Set Measurement Distances</h3>
+                <p>
+                    Identify different sensor-to-object distances
+                    for measurement and comparison.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span>03</span>
+            <div>
+                <h3>Collect Measurement Data</h3>
+                <p>
+                    Record available sensor readings and relevant
+                    confidence or signal-quality indicators.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span>04</span>
+            <div>
+                <h3>Compare Environmental Conditions</h3>
+                <p>
+                    If feasible, collect additional measurements
+                    under selected environmental conditions.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <span>05</span>
+            <div>
+                <h3>Organize the Results</h3>
+                <p>
+                    Arrange the collected measurements into tables
+                    for statistical analysis and visualization.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DATA ANALYSIS -->
+
+<section class="method-section">
+
+    <span class="eyebrow">04 / DATA ANALYSIS</span>
+
+    <h2>Data Analysis Techniques</h2>
+
+    <div class="technique-grid">
+
+        <div class="technique-card">
+            <h3>Descriptive Statistics</h3>
+            <p>
+                Summarize collected measurements using appropriate
+                statistical values such as the mean and standard deviation.
+            </p>
+        </div>
+
+        <div class="technique-card">
+            <h3>Trend Analysis</h3>
+            <p>
+                Examine how measurement confidence changes as
+                sensor-to-object distance increases.
+            </p>
+        </div>
+
+        <div class="technique-card">
+            <h3>Comparative Analysis</h3>
+            <p>
+                Compare measurement results across selected
+                environmental conditions.
+            </p>
+        </div>
+
+        <div class="technique-card">
+            <h3>Data Visualization</h3>
+            <p>
+                Present patterns and relationships through
+                line graphs and comparison charts.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LIMITATIONS -->
+
+<section class="method-section method-limitations">
+
+    <span class="eyebrow">05 / RESEARCH LIMITATIONS</span>
+
+    <h2>Limitations and Considerations</h2>
+
+    <p>
+        LiDAR performance can vary depending on sensor specifications,
+        target reflectivity, distance, and environmental conditions.
+        The availability of equipment and measurable confidence indicators
+        may also limit the scope of data collection.
+    </p>
+
+    <p>
+        Results should therefore be interpreted within the conditions
+        and limitations of the actual research setup. Findings from
+        one sensor or experimental environment may not represent all
+        autonomous systems.
+    </p>
+
+</section>
+
+<section class="method-next">
+
+    <span class="eyebrow">CONTINUE EXPLORING</span>
+
+    <h2>Explore the Analysis</h2>
+
+    <p>
+        View the visual representations of LiDAR confidence,
+        signal strength, and environmental conditions.
+    </p>
+
+    <a href="{{ url_for('analysis') }}" class="text-link">
+        View Analysis →
+    </a>
+
+</section>
+
+{% endblock %}

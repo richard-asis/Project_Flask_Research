@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AUT-01{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <span class="eyebrow">AUT-01 / RESEARCH PORTAL</span>
+        <h1>Research Dashboard</h1>
+        <p>Welcome back, {{ current_user.email }}.</p>
+    </div>
+
+    <div class="status-badge">
+        <span class="status-dot"></span>
+        Research Overview
+    </div>
+</section>
+
+<section class="dashboard-stats">
+
+    <div class="dashboard-stat">
+        <span>RESEARCH CODE</span>
+        <h2>AUT-01</h2>
+        <p>Autonomous Systems</p>
+    </div>
+
+    <div class="dashboard-stat">
+        <span>CORE TECHNOLOGY</span>
+        <h2>LiDAR</h2>
+        <p>Light Detection and Ranging</p>
+    </div>
+
+    <div class="dashboard-stat">
+        <span>MAIN VARIABLE</span>
+        <h2>Distance</h2>
+        <p>Sensor-to-object distance</p>
+    </div>
+
+    <div class="dashboard-stat">
+        <span>RESEARCH FOCUS</span>
+        <h2>Confidence</h2>
+        <p>Measurement reliability</p>
+    </div>
+
+</section>
+
+<section class="dashboard-main">
+
+    <div class="dashboard-panel overview-panel">
+        <span class="eyebrow">01 / OVERVIEW</span>
+
+        <h2>Understanding LiDAR Confidence Decay</h2>
+
+        <p>
+            This research explores how measurement distance and
+            environmental conditions may influence the confidence
+            and reliability of LiDAR sensors in autonomous systems.
+        </p>
+
+        <a href="{{ url_for('analysis') }}" class="text-link">
+            Explore Analysis →
+        </a>
+    </div>
+
+    <div class="dashboard-panel">
+        <span class="eyebrow">02 / RESEARCH VARIABLES</span>
+
+        <h2>Key Variables</h2>
+
+        <div class="variable-item">
+            <span class="variable-icon">01</span>
+            <div>
+                <h3>Independent Variable</h3>
+                <p>Measurement distance</p>
+            </div>
+        </div>
+
+        <div class="variable-item">
+            <span class="variable-icon">02</span>
+            <div>
+                <h3>Dependent Variable</h3>
+                <p>LiDAR confidence or reliability</p>
+            </div>
+        </div>
+
+        <div class="variable-item">
+            <span class="variable-icon">03</span>
+            <div>
+                <h3>Other Factors</h3>
+                <p>Surface and environmental conditions</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="dashboard-panel factors-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">03 / MEASUREMENT FACTORS</span>
+            <h2>What Influences LiDAR Performance?</h2>
+        </div>
+    </div>
+
+    <div class="factor-grid">
+
+        <div class="factor-card">
+            <h3>Distance</h3>
+            <p>
+                The distance between the sensor and the detected object
+                can influence the strength of the returning signal.
+            </p>
+        </div>
+
+        <div class="factor-card">
+            <h3>Surface Properties</h3>
+            <p>
+                Different surface characteristics can affect how
+                laser signals are reflected.
+            </p>
+        </div>
+
+        <div class="factor-card">
+            <h3>Environment</h3>
+            <p>
+                Fog, rain, dust, and other environmental conditions
+                may interfere with laser measurements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="dashboard-panel navigation-panel">
+
+    <span class="eyebrow">04 / EXPLORE THE RESEARCH</span>
+
+    <h2>Research Sections</h2>
+
+    <div class="navigation-grid">
+
+        <a href="{{ url_for('analysis') }}" class="research-link">
+            <div>
+                <h3>Analysis</h3>
+                <p>Explore LiDAR performance and measurement factors.</p>
+            </div>
+            <span>→</span>
+        </a>
+
+        <a href="{{ url_for('methodology') }}" class="research-link">
+            <div>
+                <h3>Methodology</h3>
+                <p>Understand the research approach and variables.</p>
+            </div>
+            <span>→</span>
+        </a>
+
+        <a href="{{ url_for('references') }}" class="research-link">
+            <div>
+                <h3>References</h3>
+                <p>Explore the scientific studies and literature supporting this research.</p>
+            </div>
+            <span>→</span> 
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
