@@ -8,10 +8,10 @@
     <div class="hero-content">
         <span class="eyebrow">AUTONOMOUS SYSTEMS AND ROBOTICS / AUT-01</span>
 
-        <h1>Understanding the Limits of <span>LiDAR</span></h1>
+        <h1>Understanding <span>LiDAR</span> Return Intensity</h1>
 
         <p>
-            Exploring how distance, sensor differences, and environmental conditions affect LiDAR return intensity in autonomous driving systems.
+            Exploring how measurement distance, sensor IDs, and environmental scene conditions relate to LiDAR return intensity using Argoverse 2 sample data.
         </p>
 
         <div class="hero-buttons">
@@ -57,7 +57,7 @@
         <h2>What is LiDAR Confidence Decay?</h2>
 
         <p>
-            LiDAR uses laser pulses to measure distances and create detailed 3D representations of surrounding environments. In autonomous vehicles, these measurements help detect obstacles, identify nearby objects, and support safe navigation. However, LiDAR confidence can decrease as distance increases or environmental conditions interfere with laser signals. Understanding these limitations is important because unreliable measurements can affect how an autonomous vehicle perceives its surroundings.
+            LiDAR uses laser pulses to measure distances and collect information about surrounding environments. These measurements are used in autonomous systems to detect objects and understand their surroundings. Each recorded LiDAR return can include an intensity value, which represents the strength of the returned laser signal. This study examines how recorded return intensity relates to measurement distance, sensor IDs, and environmental scene conditions using a 10-record Argoverse 2 sample.
         </p>
     </div>
 
@@ -65,17 +65,17 @@
 
     <a href="{{ url_for('analysis') }}" class="feature-card">
         <span class="feature-number">01</span>
-        <h3>Distance Effects</h3>
+        <h3>Distance Analysis</h3>
         <p>
-            Explore how increasing object distance can affect LiDAR measurement patterns.
+            Explore how recorded LiDAR return intensity varies across different measurement distances.
         </p>
     </a>
 
     <a href="{{ url_for('analysis') }}" class="feature-card">
         <span class="feature-number">02</span>
-        <h3>Sensor Reliability</h3>
+        <h3>Sensor Identification</h3>
         <p>
-            Understand how sensor ID influences LiDAR return intensity.
+            Understand how return intensity observations associated with different LiDAR sensor IDs.
         </p>
     </a>
 
@@ -83,7 +83,7 @@
         <span class="feature-number">03</span>
         <h3>Environmental Analysis</h3>
         <p>
-            Compare how LiDAR return intensity varies under different environmental conditions.
+            Compare how return intensity observations vary across the environmental scene conditions recorded in the dataset.
         </p>
     </a>
 
