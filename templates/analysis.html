@@ -45,10 +45,9 @@
     <div class="chart-heading">
         <div>
             <span class="eyebrow">01 / DISTANCE ANALYSIS</span>
-            <h2>LiDAR Confidence vs. Distance</h2>
+            <h2>LiDAR Return Intensity vs. Distance</h2>
             <p>
-                Illustrates how measurement confidence may decrease
-                as the distance from the sensor increases.
+                Examines how LiDAR return intensity varies with measurement distance using recorded Argoverse 2 LiDAR data.
             </p>
         </div>
     </div>
@@ -60,9 +59,7 @@
     <div class="chart-interpretation">
         <h3>How to interpret this graph</h3>
         <p>
-            The illustrative trend shows decreasing confidence as
-            measurement distance increases. This can be associated
-            with weaker returning signals and greater measurement uncertainty.
+            Return intensity varies across different measurement distances. The recorded data shows that distance alone does not determine the strength of the LiDAR return signal.
         </p>
     </div>
 
@@ -72,11 +69,10 @@
 
     <div class="chart-heading">
         <div>
-            <span class="eyebrow">02 / SIGNAL ANALYSIS</span>
-            <h2>Signal Strength vs. Distance</h2>
+            <span class="eyebrow">02 / SENSOR ANALYSIS</span>
+            <h2>LiDAR Return Intensity vs Sensor</h2>
             <p>
-                Demonstrates an example of how returning laser signal
-                strength may change over increasing distances.
+                Examines how LiDAR return intensity varies across different sensor IDs using recorded Argoverse 2 LiDAR data.
             </p>
         </div>
     </div>
@@ -88,10 +84,7 @@
     <div class="chart-interpretation">
         <h3>How to interpret this graph</h3>
         <p>
-            In this illustrative model, the returning signal becomes
-            weaker as the target moves farther from the sensor.
-            Actual signal behavior depends on sensor specifications,
-            target reflectivity, and environmental conditions.
+            The recorded data shows that LiDAR return intensity varies across different sensor IDs, with values ranging from 5 to 34. This indicates that different sensors recorded varying signal strengths.
         </p>
     </div>
 
@@ -104,8 +97,7 @@
             <span class="eyebrow">03 / ENVIRONMENTAL ANALYSIS</span>
             <h2>Environmental Conditions Comparison</h2>
             <p>
-                Illustrative comparison of LiDAR confidence under
-                different environmental conditions.
+                Examines how LiDAR return intensity varies across different illustrative scene conditions using the recorded return-intensity values from Argoverse 2 LiDAR data.
             </p>
         </div>
     </div>
@@ -117,9 +109,7 @@
     <div class="chart-interpretation">
         <h3>How to interpret this graph</h3>
         <p>
-            Environmental factors such as fog, rain, and airborne dust
-            may affect laser propagation and signal returns. The chart
-            values are examples only and do not represent measured results.
+            The chart illustrates variations in LiDAR return intensity across different scene conditions, showing how environmental factors may influence the strength of LiDAR return signals.
         </p>
     </div>
 
@@ -269,11 +259,15 @@ new Chart(document.getElementById('signalChart'), {
             x: {
                 title: {
                     display: true,
-                    text: 'LiDAR Sensor'
+                    text: 'Frame ID'
                 }
             },
             y: {
-                beginAtZero: true,
+                min: 0,
+                max: 40,
+                ticks: {
+                    StepSize: 5
+                },
                 title: {
                     display: true,
                     text: 'Return Intensity'
