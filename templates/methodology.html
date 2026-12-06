@@ -10,9 +10,7 @@
     <h1>Research Methodology</h1>
 
     <p>
-        An overview of the proposed approach for investigating how
-        distance and environmental conditions influence LiDAR
-        measurement confidence in autonomous systems.
+        An overview of the approach used to examine LiDAR return intensity in relation to measurement distance, sensor IDs, and environmental scene conditions using Argoverse 2 sample data.
     </p>
 
     <div class="method-badge">
@@ -29,20 +27,14 @@
     <h2>Research Approach</h2>
 
     <p>
-        This research follows a quantitative experimental approach
-        to examine the relationship between LiDAR measurement distance
-        and confidence. Measurements can be collected under selected
-        environmental conditions to identify possible changes in
-        measurement reliability.
+        This research follows a quantitative, descriptive data analysis approach using an existing LiDAR sample dataset from Argoverse 2. It examines recorded return-intensity values and their relationship with measurement distance, sensor IDs, and environmental scene conditions.
     </p>
 
     <div class="method-highlight">
         <h3>Research Objective</h3>
 
         <p>
-            To investigate how increasing distance and environmental
-            conditions may affect the confidence and reliability of
-            LiDAR measurements.
+            To analyze recorded LiDAR return-intensity measurements and explore their distribution across different distances, sensor IDs, and environmental scene labels.
         </p>
     </div>
 
@@ -60,38 +52,33 @@
 
         <div class="variable-card">
             <span class="variable-number">01</span>
-            <h3>Independent Variable</h3>
+            <h3>Measurement Distance</h3>
             <p>
-                Measurement distance between the LiDAR sensor
-                and the detected object.
+                The recorded distance between the LiDAR sensor and the detected point, measured in meters (m).
             </p>
         </div>
 
         <div class="variable-card">
             <span class="variable-number">02</span>
-            <h3>Dependent Variable</h3>
+            <h3>LiDAR Return Intensity</h3>
             <p>
-                LiDAR measurement confidence or reliability,
-                based on the selected measurement indicators.
+                The recorded intensity value of each LiDAR return. This is the main measurement examined in the study.
             </p>
         </div>
 
         <div class="variable-card">
             <span class="variable-number">03</span>
-            <h3>Environmental Factors</h3>
+            <h3>Sensor Identification</h3>
             <p>
-                Conditions such as fog, rain, dust, and other
-                surroundings that may influence laser signals.
+                The sensor ID associated with each recorded LiDAR measurement. This allows the observations to be identified by sensor.
             </p>
         </div>
 
         <div class="variable-card">
             <span class="variable-number">04</span>
-            <h3>Controlled Factors</h3>
+            <h3>Environmental Scene Conditions</h3>
             <p>
-                Factors such as sensor configuration, target
-                properties, and measurement setup that should
-                remain consistent during comparisons.
+                The scene condition labels included in the dataset, describing environmental and scene characteristics such as weather, season, and lighting.
             </p>
         </div>
 
@@ -105,17 +92,16 @@
 
     <span class="eyebrow">03 / DATA COLLECTION</span>
 
-    <h2>Proposed Data Collection Process</h2>
+    <h2>Data Processing Procedure</h2>
 
     <div class="method-timeline">
 
         <div class="timeline-item">
             <span>01</span>
             <div>
-                <h3>Prepare the LiDAR Sensor</h3>
+                <h3>Dataset Preparation</h3>
                 <p>
-                    Select a LiDAR sensor and establish a consistent
-                    measurement setup.
+                    Use the available Argoverse 2 LiDAR sample dataset as the primary data source.
                 </p>
             </div>
         </div>
@@ -123,10 +109,9 @@
         <div class="timeline-item">
             <span>02</span>
             <div>
-                <h3>Set Measurement Distances</h3>
+                <h3>Data Inspection</h3>
                 <p>
-                    Identify different sensor-to-object distances
-                    for measurement and comparison.
+                    Examine the available columns, including coordinates, measurement distance, sensor ID, scene condition, and return intensity.
                 </p>
             </div>
         </div>
@@ -134,10 +119,9 @@
         <div class="timeline-item">
             <span>03</span>
             <div>
-                <h3>Collect Measurement Data</h3>
+                <h3>Data Organization</h3>
                 <p>
-                    Record available sensor readings and relevant
-                    confidence or signal-quality indicators.
+                    Organize the recorded measurements according to their available variables for analysis and visualization.
                 </p>
             </div>
         </div>
@@ -145,10 +129,9 @@
         <div class="timeline-item">
             <span>04</span>
             <div>
-                <h3>Compare Environmental Conditions</h3>
+                <h3>Data Visualization</h3>
                 <p>
-                    If feasible, collect additional measurements
-                    under selected environmental conditions.
+                    Create graphs showing the relationship between return intensity and distance, sensor IDs, and environmental scene conditions.
                 </p>
             </div>
         </div>
@@ -156,10 +139,9 @@
         <div class="timeline-item">
             <span>05</span>
             <div>
-                <h3>Organize the Results</h3>
+                <h3>Results Presentation</h3>
                 <p>
-                    Arrange the collected measurements into tables
-                    for statistical analysis and visualization.
+                    Present the recorded measurements and descriptive statistics through the research dashboard.
                 </p>
             </div>
         </div>
@@ -181,32 +163,35 @@
         <div class="technique-card">
             <h3>Descriptive Statistics</h3>
             <p>
-                Summarize collected measurements using appropriate
-                statistical values such as the mean and standard deviation.
+                Summarize the recorded return-intensity and distance values using statistical measures such as the mean, median, minimum, maximum, and standard deviation.
             </p>
         </div>
 
         <div class="technique-card">
-            <h3>Trend Analysis</h3>
+            <h3>Distance Analysis</h3>
             <p>
-                Examine how measurement confidence changes as
-                sensor-to-object distance increases.
+                Examine the distribution of return-intensity values across the recorded measurement distances.
             </p>
         </div>
 
         <div class="technique-card">
-            <h3>Comparative Analysis</h3>
+            <h3>Sensor Analysis</h3>
             <p>
-                Compare measurement results across selected
-                environmental conditions.
+                Present the recorded return-intensity values according to their associated sensor IDs.
+            </p>
+        </div>
+
+        <div class="technique-card">
+            <h3>Environmental Scene Analysis</h3>
+            <p>
+                Visualize return-intensity measurements alongside their corresponding environmental scene labels.
             </p>
         </div>
 
         <div class="technique-card">
             <h3>Data Visualization</h3>
             <p>
-                Present patterns and relationships through
-                line graphs and comparison charts.
+                Present the observations through scatter plots and comparison charts to make the recorded patterns easier to interpret.
             </p>
         </div>
 
@@ -223,17 +208,15 @@
     <h2>Limitations and Considerations</h2>
 
     <p>
-        LiDAR performance can vary depending on sensor specifications,
-        target reflectivity, distance, and environmental conditions.
-        The availability of equipment and measurable confidence indicators
-        may also limit the scope of data collection.
+        The available dataset contains only 10 recorded observations from one scene. Each observation has a different sensor ID and environmental scene label. Therefore, the sample does not provide repeated measurements for reliable statistical comparisons between sensor IDs or environmental conditions.
     </p>
 
     <p>
-        Results should therefore be interpreted within the conditions
-        and limitations of the actual research setup. Findings from
-        one sensor or experimental environment may not represent all
-        autonomous systems.
+        The dataset also does not contain a direct LiDAR confidence or reliability score. Return intensity is used as the primary measurement variable and should not be interpreted as an equivalent confidence measurement.
+    </p>
+
+    <p>
+        The findings are limited to the available sample and should not be generalized to all LiDAR sensors, environments, or autonomous systems.
     </p>
 
 </section>
@@ -245,8 +228,7 @@
     <h2>Explore the Analysis</h2>
 
     <p>
-        View the visual representations of LiDAR confidence,
-        signal strength, and environmental conditions.
+        View the visual representations of LiDAR return intensity, measurement distance, sensor IDs, and environmental scene conditions.
     </p>
 
     <a href="{{ url_for('analysis') }}" class="text-link">
