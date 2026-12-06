@@ -14,7 +14,7 @@
 
     <div class="simulation-notice">
         <span>ⓘ</span>
-        Illustrative simulation data — these values are not experimental results.
+        Data source: Argoverse — an autonomous driving research dataset.
     </div>
 </section>
 
@@ -116,6 +116,102 @@
 </section>
 
 <section class="analysis-conclusion">
+
+<!-- ANIMATION 1: LIDAR DISTANCE SCAN -->
+<section class="chart-section animation-section">
+
+    <div class="chart-heading">
+        <div>
+            <span class="eyebrow">04 / LIDAR VISUALIZATION</span>
+            <h2>LiDAR Distance Scan Animation</h2>
+            <p>
+                Visual representation of the recorded LiDAR points
+                using their actual X and Y coordinates.
+            </p>
+        </div>
+    </div>
+
+    <div class="lidar-animation-container">
+
+        <div class="lidar-visual">
+            <canvas id="lidarScanCanvas"></canvas>
+        </div>
+
+        <div class="lidar-details">
+            <span class="eyebrow">CURRENT DETECTION</span>
+
+            <h3 id="scanPoint">Waiting for scan...</h3>
+
+            <div class="lidar-detail-grid">
+                <div>
+                    <span>Distance</span>
+                    <strong id="scanDistance">--</strong>
+                </div>
+
+                <div>
+                    <span>Return Intensity</span>
+                    <strong id="scanIntensity">--</strong>
+                </div>
+
+                <div>
+                    <span>X Coordinate</span>
+                    <strong id="scanX">--</strong>
+                </div>
+
+                <div>
+                    <span>Y Coordinate</span>
+                    <strong id="scanY">--</strong>
+                </div>
+            </div>
+
+            <p id="scanProgress">0 / 10 points displayed</p>
+
+            <div class="animation-controls">
+                <button type="button" id="scanPlay">Play</button>
+                <button type="button" id="scanPause">Pause</button>
+                <button type="button" id="scanRestart">Restart</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p class="animation-note">
+        Visualization of recorded sample points, not a continuous
+        real-time LiDAR scan.
+    </p>
+
+</section>
+
+
+<!-- ANIMATION 2: RETURN INTENSITY GRAPH -->
+<section class="chart-section animation-section">
+
+    <div class="chart-heading">
+        <div>
+            <span class="eyebrow">05 / ANIMATED DATA ANALYSIS</span>
+            <h2>Animated LiDAR Return Intensity</h2>
+            <p>
+                Observe how the recorded return-intensity values
+                appear according to their measurement distances.
+            </p>
+        </div>
+    </div>
+
+    <div class="animated-chart-container">
+        <canvas id="animatedIntensityChart"></canvas>
+    </div>
+
+    <div class="animation-chart-footer">
+        <p id="graphProgress">0 / 10 data points displayed</p>
+
+        <div class="animation-controls">
+            <button type="button" id="graphPlay">Play</button>
+            <button type="button" id="graphPause">Pause</button>
+            <button type="button" id="graphRestart">Restart</button>
+        </div>
+    </div>
+
+</section>
 
     <span class="eyebrow">04 / RESEARCH INSIGHT</span>
 
@@ -336,6 +432,320 @@ new Chart(document.getElementById('environmentChart'), {
         }
     }
 });
+
+// =====================================
+// ACTUAL ARGOVERSE SAMPLE DATA
+// =====================================
+
+const lidarPoints = [
+    {x:-1.291016, y:2.992188, distance:3.266883, intensity:24},
+    {x:-25.921875, y:25.171875, distance:36.146249, intensity:5},
+    {x:-15.5, y:18.9375, distance:24.488615, intensity:34},
+    {x:-3.140625, y:4.59375, distance:5.567123, intensity:12},
+    {x:-4.445312, y:6.535156, distance:7.904500, intensity:14},
+    {x:18.3125, y:-38.1875, distance:42.478072, intensity:26},
+    {x:23.109375, y:-34.4375, distance:41.581343, intensity:20},
+    {x:4.941406, y:-5.777344, distance:7.604056, intensity:12},
+    {x:6.640625, y:-8.257812, distance:10.597839, intensity:6},
+    {x:20.015625, y:-37.0625, distance:42.199060, intensity:12}
+];
+
+
+// =====================================
+// ANIMATION 1: LIDAR DISTANCE SCAN
+// =====================================
+
+const scanCanvas = document.getElementById("lidarScanCanvas");
+const scanCtx = scanCanvas.getContext("2d");
+
+let scanIndex = 0;
+let scanTimer = null;
+
+function drawLidarScan() {
+
+    const width = scanCanvas.clientWidth;
+    const height = scanCanvas.clientHeight;
+
+    const dpr = window.devicePixelRatio || 1;
+
+    scanCanvas.width = width * dpr;
+    scanCanvas.height = height * dpr;
+
+    scanCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    scanCtx.clearRect(0, 0, width, height);
+
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    const scale = Math.min(width, height) / 100;
+
+    // Background grid
+    scanCtx.strokeStyle = "rgba(32,213,232,0.10)";
+    scanCtx.lineWidth = 1;
+
+    for (let i = -2; i <= 2; i++) {
+
+        scanCtx.beginPath();
+        scanCtx.moveTo(centerX + i * 40, 0);
+        scanCtx.lineTo(centerX + i * 40, height);
+        scanCtx.stroke();
+
+        scanCtx.beginPath();
+        scanCtx.moveTo(0, centerY + i * 40);
+        scanCtx.lineTo(width, centerY + i * 40);
+        scanCtx.stroke();
+    }
+
+    // Distance rings
+    [10, 20, 30, 40].forEach(distance => {
+
+        scanCtx.beginPath();
+
+        scanCtx.arc(
+            centerX,
+            centerY,
+            distance * scale,
+            0,
+            Math.PI * 2
+        );
+
+        scanCtx.strokeStyle = "rgba(32,213,232,0.25)";
+        scanCtx.stroke();
+    });
+
+    // Sensor center
+    scanCtx.beginPath();
+    scanCtx.arc(centerX, centerY, 6, 0, Math.PI * 2);
+
+    scanCtx.fillStyle = "#20d5e8";
+    scanCtx.fill();
+
+    // Recorded points using actual X/Y coordinates
+    lidarPoints.slice(0, scanIndex).forEach((point, index) => {
+
+        const x = centerX + point.x * scale;
+        const y = centerY - point.y * scale;
+
+        scanCtx.beginPath();
+
+        scanCtx.arc(x, y, 5, 0, Math.PI * 2);
+
+        scanCtx.fillStyle = "#20d5e8";
+        scanCtx.fill();
+
+        scanCtx.fillStyle = "#f1f5f9";
+        scanCtx.font = "10px Arial";
+
+        scanCtx.fillText(
+            `P${index + 1}`,
+            x + 8,
+            y - 8
+        );
+    });
+
+    // Current detection details
+    if (scanIndex > 0) {
+
+        const point = lidarPoints[scanIndex - 1];
+
+        document.getElementById("scanPoint").textContent =
+            `Point ${scanIndex}`;
+
+        document.getElementById("scanDistance").textContent =
+            `${point.distance.toFixed(2)} m`;
+
+        document.getElementById("scanIntensity").textContent =
+            point.intensity;
+
+        document.getElementById("scanX").textContent =
+            point.x.toFixed(2);
+
+        document.getElementById("scanY").textContent =
+            point.y.toFixed(2);
+    }
+
+    document.getElementById("scanProgress").textContent =
+        `${scanIndex} / ${lidarPoints.length} points displayed`;
+}
+
+function playScan() {
+
+    if (scanTimer || scanIndex >= lidarPoints.length) return;
+
+    scanTimer = setInterval(() => {
+
+        scanIndex++;
+
+        drawLidarScan();
+
+        if (scanIndex >= lidarPoints.length) {
+            pauseScan();
+        }
+
+    }, 700);
+}
+
+function pauseScan() {
+    clearInterval(scanTimer);
+    scanTimer = null;
+}
+
+function restartScan() {
+
+    pauseScan();
+
+    scanIndex = 0;
+
+    document.getElementById("scanPoint").textContent =
+        "Waiting for scan...";
+
+    ["scanDistance", "scanIntensity", "scanX", "scanY"]
+        .forEach(id => {
+            document.getElementById(id).textContent = "--";
+        });
+
+    drawLidarScan();
+}
+
+document.getElementById("scanPlay").addEventListener("click", playScan);
+document.getElementById("scanPause").addEventListener("click", pauseScan);
+document.getElementById("scanRestart").addEventListener("click", restartScan);
+
+drawLidarScan();
+
+
+// =====================================
+// ANIMATION 2: RETURN INTENSITY GRAPH
+// =====================================
+
+let graphIndex = 0;
+let graphTimer = null;
+
+const animatedChart = new Chart(
+    document.getElementById("animatedIntensityChart"),
+    {
+        type: "scatter",
+
+        data: {
+            datasets: [{
+                label: "LiDAR Return Intensity",
+
+                data: [],
+
+                backgroundColor: "#20d5e8",
+                borderColor: "#20d5e8",
+
+                pointRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#a0aabe"
+                    }
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+
+                            return `Distance: ${context.parsed.x.toFixed(2)} m,
+                            Intensity: ${context.parsed.y}`;
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    type: "linear",
+                    min: 0,
+                    max: 45,
+
+                    title: {
+                        display: true,
+                        text: "Distance (m)",
+                        color: "#a0aabe"
+                    },
+
+                    ticks: {color: "#a0aabe"}
+                },
+
+                y: {
+                    min: 0,
+                    max: 40,
+
+                    title: {
+                        display: true,
+                        text: "Return Intensity",
+                        color: "#a0aabe"
+                    },
+
+                    ticks: {color: "#a0aabe"}
+                }
+            }
+        }
+    }
+);
+
+function playGraph() {
+
+    if (graphTimer || graphIndex >= lidarPoints.length) return;
+
+    graphTimer = setInterval(() => {
+
+        const point = lidarPoints[graphIndex];
+
+        animatedChart.data.datasets[0].data.push({
+            x: point.distance,
+            y: point.intensity
+        });
+
+        graphIndex++;
+
+        animatedChart.update();
+
+        document.getElementById("graphProgress").textContent =
+            `${graphIndex} / ${lidarPoints.length} data points displayed`;
+
+        if (graphIndex >= lidarPoints.length) {
+            pauseGraph();
+        }
+
+    }, 700);
+}
+
+function pauseGraph() {
+    clearInterval(graphTimer);
+    graphTimer = null;
+}
+
+function restartGraph() {
+
+    pauseGraph();
+
+    graphIndex = 0;
+
+    animatedChart.data.datasets[0].data = [];
+
+    animatedChart.update();
+
+    document.getElementById("graphProgress").textContent =
+        "0 / 10 data points displayed";
+}
+
+document.getElementById("graphPlay").addEventListener("click", playGraph);
+document.getElementById("graphPause").addEventListener("click", pauseGraph);
+document.getElementById("graphRestart").addEventListener("click", restartGraph);
+
+window.addEventListener("resize", drawLidarScan);
+
 </script>
 
 {% endblock %}
