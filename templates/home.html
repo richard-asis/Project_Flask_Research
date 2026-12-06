@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Home | AUT-01 LiDAR Research{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">AUTONOMOUS SYSTEMS AND ROBOTICS / AUT-01</span>
+
+        <h1>Understanding the Limits of <span>LiDAR</span></h1>
+
+        <p>
+            Exploring how distance, environmental conditions, and signal
+            quality affect the confidence and reliability of LiDAR measurements
+            in autonomous systems.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">
+                Get Started
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn btn-outline">
+                Sign In
+            </a>
+        </div>
+    </div>
+
+    <div class="radar">
+        <div class="radar-circle circle-one"></div>
+        <div class="radar-circle circle-two"></div>
+        <div class="radar-circle circle-three"></div>
+        <div class="radar-center"></div>
+        <div class="radar-sweep"></div>
+    </div>
+</section>
+
+<section class="stats">
+    <div>
+        <h2>AUT-01</h2>
+        <p>Research Code</p>
+    </div>
+
+    <div>
+        <h2>LiDAR</h2>
+        <p>Core Technology</p>
+    </div>
+
+    <div>
+        <h2>2026</h2>
+        <p>Research Year</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <span class="eyebrow">ABOUT THE STUDY</span>
+        <h2>What is LiDAR Confidence Decay?</h2>
+
+        <p>
+            LiDAR uses laser pulses to measure distances and create detailed 3D representations of surrounding environments. In autonomous vehicles, these measurements help detect obstacles, identify nearby objects, and support safe navigation. However, LiDAR confidence can decrease as distance increases or environmental conditions interfere with laser signals. Understanding these limitations is important because unreliable measurements can affect how an autonomous vehicle perceives its surroundings.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+    <a href="{{ url_for('analysis') }}" class="feature-card">
+        <span class="feature-number">01</span>
+        <h3>Distance Effects</h3>
+        <p>
+            Explore how increasing object distance can affect
+            LiDAR measurement reliability.
+        </p>
+    </a>
+
+    <a href="{{ url_for('analysis') }}" class="feature-card">
+        <span class="feature-number">02</span>
+        <h3>Signal Reliability</h3>
+        <p>
+            Understand how signal strength and environmental
+            interference influence measurement confidence.
+        </p>
+    </a>
+
+    <a href="{{ url_for('analysis') }}" class="feature-card">
+        <span class="feature-number">03</span>
+        <h3>Data Analysis</h3>
+        <p>
+            Examine the relationship between measurement
+            conditions and LiDAR performance.
+        </p>
+    </a>
+
+</div>
+</section>
+
+{% endblock %}

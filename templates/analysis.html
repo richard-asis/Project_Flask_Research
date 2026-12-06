@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis | AUT-01{% endblock %}
+
+{% block content %}
+
+<section class="analysis-header">
+    <span class="eyebrow">AUT-01 / DATA ANALYSIS</span>
+    <h1>LiDAR Performance Analysis</h1>
+    <p>
+        Explore the relationship between measurement distance,
+        signal strength, environmental conditions, and LiDAR confidence.
+    </p>
+
+    <div class="simulation-notice">
+        <span>ⓘ</span>
+        Illustrative simulation data — these values are not experimental results.
+    </div>
+</section>
+
+<section class="analysis-summary">
+
+    <div class="analysis-stat">
+        <span>PRIMARY FACTOR</span>
+        <h2>Distance</h2>
+        <p>Sensor-to-object range</p>
+    </div>
+
+    <div class="analysis-stat">
+        <span>MEASUREMENT</span>
+        <h2>Confidence</h2>
+        <p>Signal reliability</p>
+    </div>
+
+    <div class="analysis-stat">
+        <span>ENVIRONMENT</span>
+        <h2>Conditions</h2>
+        <p>Weather and surroundings</p>
+    </div>
+
+</section>
+
+<section class="chart-section">
+
+    <div class="chart-heading">
+        <div>
+            <span class="eyebrow">01 / DISTANCE ANALYSIS</span>
+            <h2>LiDAR Confidence vs. Distance</h2>
+            <p>
+                Illustrates how measurement confidence may decrease
+                as the distance from the sensor increases.
+            </p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="confidenceChart"></canvas>
+    </div>
+
+    <div class="chart-interpretation">
+        <h3>How to interpret this graph</h3>
+        <p>
+            The illustrative trend shows decreasing confidence as
+            measurement distance increases. This can be associated
+            with weaker returning signals and greater measurement uncertainty.
+        </p>
+    </div>
+
+</section>
+
+<section class="chart-section">
+
+    <div class="chart-heading">
+        <div>
+            <span class="eyebrow">02 / SIGNAL ANALYSIS</span>
+            <h2>Signal Strength vs. Distance</h2>
+            <p>
+                Demonstrates an example of how returning laser signal
+                strength may change over increasing distances.
+            </p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="signalChart"></canvas>
+    </div>
+
+    <div class="chart-interpretation">
+        <h3>How to interpret this graph</h3>
+        <p>
+            In this illustrative model, the returning signal becomes
+            weaker as the target moves farther from the sensor.
+            Actual signal behavior depends on sensor specifications,
+            target reflectivity, and environmental conditions.
+        </p>
+    </div>
+
+</section>
+
+<section class="chart-section">
+
+    <div class="chart-heading">
+        <div>
+            <span class="eyebrow">03 / ENVIRONMENTAL ANALYSIS</span>
+            <h2>Environmental Conditions Comparison</h2>
+            <p>
+                Illustrative comparison of LiDAR confidence under
+                different environmental conditions.
+            </p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="environmentChart"></canvas>
+    </div>
+
+    <div class="chart-interpretation">
+        <h3>How to interpret this graph</h3>
+        <p>
+            Environmental factors such as fog, rain, and airborne dust
+            may affect laser propagation and signal returns. The chart
+            values are examples only and do not represent measured results.
+        </p>
+    </div>
+
+</section>
+
+<section class="analysis-conclusion">
+
+    <span class="eyebrow">04 / RESEARCH INSIGHT</span>
+
+    <h2>Understanding Confidence Decay</h2>
+
+    <p>
+        LiDAR confidence is influenced by several factors, including
+        measurement distance, target surface properties, and environmental
+        conditions. Studying these factors helps explain the limitations
+        of LiDAR sensors in autonomous systems.
+    </p>
+
+    <a href="{{ url_for('methodology') }}" class="text-link">
+        Explore Research Methodology →
+    </a>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const chartTextColor = '#a0aabe';
+const chartGridColor = 'rgba(160, 170, 190, 0.12)';
+
+Chart.defaults.color = chartTextColor;
+Chart.defaults.font.family = 'Inter, sans-serif';
+
+const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            labels: {
+                color: chartTextColor
+            }
+        }
+    },
+    scales: {
+        x: {
+            ticks: {
+                color: chartTextColor
+            },
+            grid: {
+                color: chartGridColor
+            }
+        },
+        y: {
+            beginAtZero: true,
+            ticks: {
+                color: chartTextColor
+            },
+            grid: {
+                color: chartGridColor
+            }
+        }
+    }
+};
+
+// CHART 1: CONFIDENCE VS DISTANCE
+
+new Chart(document.getElementById('confidenceChart'), {
+    type: 'line',
+    data: {
+        labels: ['5 m', '10 m', '15 m', '20 m', '25 m', '30 m'],
+        datasets: [{
+            label: 'Illustrative Confidence (%)',
+            data: [98, 94, 88, 79, 68, 55],
+            borderColor: '#20c8dc',
+            backgroundColor: 'rgba(32, 200, 220, 0.12)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        ...commonOptions,
+        scales: {
+            ...commonOptions.scales,
+            y: {
+                ...commonOptions.scales.y,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Confidence (%)'
+                }
+            },
+            x: {
+                ...commonOptions.scales.x,
+                title: {
+                    display: true,
+                    text: 'Distance'
+                }
+            }
+        }
+    }
+});
+
+// CHART 2: SIGNAL STRENGTH VS DISTANCE
+
+new Chart(document.getElementById('signalChart'), {
+    type: 'line',
+    data: {
+        labels: ['5 m', '10 m', '15 m', '20 m', '25 m', '30 m'],
+        datasets: [{
+            label: 'Illustrative Relative Signal Strength',
+            data: [100, 75, 55, 40, 29, 21],
+            borderColor: '#a78bfa',
+            backgroundColor: 'rgba(167, 139, 250, 0.12)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5
+        }]
+    },
+    options: {
+        ...commonOptions,
+        scales: {
+            ...commonOptions.scales,
+            y: {
+                ...commonOptions.scales.y,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Relative Signal Strength'
+                }
+            },
+            x: {
+                ...commonOptions.scales.x,
+                title: {
+                    display: true,
+                    text: 'Distance'
+                }
+            }
+        }
+    }
+});
+
+// CHART 3: ENVIRONMENTAL CONDITIONS
+
+new Chart(document.getElementById('environmentChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Clear', 'Light Rain', 'Heavy Rain', 'Fog', 'Dust'],
+        datasets: [{
+            label: 'Illustrative Confidence (%)',
+            data: [98, 85, 65, 58, 72],
+            backgroundColor: [
+                '#20c8dc',
+                '#38bdf8',
+                '#818cf8',
+                '#a78bfa',
+                '#fbbf24'
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        ...commonOptions,
+        scales: {
+            ...commonOptions.scales,
+            y: {
+                ...commonOptions.scales.y,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Confidence (%)'
+                }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}
