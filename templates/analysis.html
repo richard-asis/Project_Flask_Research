@@ -238,39 +238,45 @@ new Chart(document.getElementById('returnIntensityChart'), {
     }
 });
 
-// CHART 2: RETURN INTENSITY VS SENSOR
+// CHART 2: RETURN INTENSITY BY SENSOR
 
 new Chart(document.getElementById('signalChart'), {
     type: 'line',
     data: {
-        labels: ['5 m', '10 m', '15 m', '20 m', '25 m', '30 m'],
+        labels: [
+            'Up Ch31',
+            'Up Ch14',
+            'Up Ch16',
+            'Up Ch30',
+            'Up Ch29',
+            'Down Ch50',
+            'Down Ch49',
+            'Down Ch32',
+            'Down Ch33',
+            'Down Ch47'
+        ],
         datasets: [{
-            label: 'Illustrative Relative Signal Strength',
-            data: [100, 75, 55, 40, 29, 21],
-            borderColor: '#a78bfa',
-            backgroundColor: 'rgba(167, 139, 250, 0.12)',
-            fill: true,
-            tension: 0.35,
-            pointRadius: 5
+            label: 'Return Intensity',
+            data: [24, 5, 34, 12, 14, 26, 20, 12, 6, 12],
+            backgroundColor: 'rgba(32, 200, 220, 0.6)',
+            borderColor: '#20c8dc',
+            borderWidth: 1
         }]
     },
     options: {
         ...commonOptions,
         scales: {
-            ...commonOptions.scales,
-            y: {
-                ...commonOptions.scales.y,
-                max: 100,
+            x: {
                 title: {
                     display: true,
-                    text: 'Relative Signal Strength'
+                    text: 'LiDAR Sensor'
                 }
             },
-            x: {
-                ...commonOptions.scales.x,
+            y: {
+                beginAtZero: true,
                 title: {
                     display: true,
-                    text: 'Distance'
+                    text: 'Return Intensity'
                 }
             }
         }
