@@ -6,15 +6,14 @@
 
 <section class="analysis-header">
     <span class="eyebrow">AUT-01 / DATA ANALYSIS</span>
-    <h1>LiDAR Performance Analysis</h1>
+    <h1>LiDAR Return Intensity Analysis</h1>
     <p>
-        Explore the relationship between measurement distance,
-        signal strength, environmental conditions, and LiDAR confidence.
+        Explore the relationship between measurement distance, LiDAR return intensity, sensor IDs, and environmental scene conditions using recorded Argoverse 2 sample data.
     </p>
 
     <div class="simulation-notice">
         <span>ⓘ</span>
-        Data source: Argoverse — an autonomous driving research dataset.
+        Data source: Argoverse 2 LiDAR sample data (10 records).
     </div>
 </section>
 
@@ -28,14 +27,14 @@
 
     <div class="analysis-stat">
         <span>MEASUREMENT</span>
-        <h2>Confidence</h2>
-        <p>Signal reliability</p>
+        <h2>Return Intensity</h2>
+        <p>Recorded signal intensity</p>
     </div>
 
     <div class="analysis-stat">
         <span>ENVIRONMENT</span>
-        <h2>Conditions</h2>
-        <p>Weather and surroundings</p>
+        <h2>Scene Conditions</h2>
+        <p>Recorded environmental and scene labels</p>
     </div>
 
 </section>
@@ -84,7 +83,7 @@
     <div class="chart-interpretation">
         <h3>How to interpret this graph</h3>
         <p>
-            The recorded data shows that LiDAR return intensity varies across different sensor IDs, with values ranging from 5 to 34. This indicates that different sensors recorded varying signal strengths.
+            The 10 recorded observations have return-intensity values ranging from 5 to 34 across different sensor IDs. Since each sensor ID appears only once in this sample, the results describe individual observations and do not establish consistent differences in sensor performance.
         </p>
     </div>
 
