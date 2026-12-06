@@ -39,8 +39,8 @@
 
     <div class="dashboard-stat">
         <span>RESEARCH FOCUS</span>
-        <h2>Confidence</h2>
-        <p>Measurement reliability</p>
+        <h2>Return Intensity</h2>
+        <p>LiDAR measurement return intensity</p>
     </div>
 
 </section>
@@ -53,9 +53,7 @@
         <h2>Understanding LiDAR Confidence Decay</h2>
 
         <p>
-            This research explores how measurement distance and
-            environmental conditions may influence the confidence
-            and reliability of LiDAR sensors in autonomous systems.
+            This research explores how LiDAR return intensity varies with object distance, sensor differences, and environmental conditions in autonomous driving systems.
         </p>
 
         <a href="{{ url_for('analysis') }}" class="text-link">
@@ -72,7 +70,7 @@
             <span class="variable-icon">01</span>
             <div>
                 <h3>Independent Variable</h3>
-                <p>Measurement distance</p>
+                <p>Measurement distance, sensor ID, environmental conditions</p>
             </div>
         </div>
 
@@ -80,7 +78,7 @@
             <span class="variable-icon">02</span>
             <div>
                 <h3>Dependent Variable</h3>
-                <p>LiDAR confidence or reliability</p>
+                <p>LiDAR return intensity</p>
             </div>
         </div>
 
@@ -88,7 +86,7 @@
             <span class="variable-icon">03</span>
             <div>
                 <h3>Other Factors</h3>
-                <p>Surface and environmental conditions</p>
+                <p>Variations in sensor measurements and environmental conditions</p>
             </div>
         </div>
     </div>
@@ -115,18 +113,16 @@
         </div>
 
         <div class="factor-card">
-            <h3>Surface Properties</h3>
+            <h3>Sensor Differences</h3>
             <p>
-                Different surface characteristics can affect how
-                laser signals are reflected.
+                Different LiDAR sensors may record varying return intensity values due to differences in their sensor characteristics.
             </p>
         </div>
 
         <div class="factor-card">
             <h3>Environment</h3>
             <p>
-                Fog, rain, dust, and other environmental conditions
-                may interfere with laser measurements.
+                Fog, rain, dust, and other environmental conditions can affect how laser signals travel and return to the LiDAR sensor.
             </p>
         </div>
 
